@@ -1,0 +1,98 @@
+# 模型训练配置
+model:
+  params:
+    objective: "regression"
+    metric: ["rmse", "mae"]
+    num_leaves: 31
+    learning_rate: 0.05
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 5
+    verbosity: -1
+    n_estimators: 1000
+    random_state: 42
+    
+  training:
+    test_size: 0.2
+    cv_folds: 5
+    early_stopping_rounds: 50
+
+# 特征配置
+features:
+  categorical:
+    - "country"
+    - "segment_name"
+    - "segment_code"
+    - "tier"
+    - "product_level_1"
+    - "product_level_2"
+    - "product_code"
+    - "charge_code"
+    - "charge_currency"
+    - "computation_method"
+    - "cash_revenue_bin"
+    - "cib_revenue_bin"
+  
+  numerical:
+    - "ecp_usd"
+    - "esp_usd"
+    - "fy23_fee_in_usd"
+    - "fy23_volume"
+    - "fy24_fee_in_usd"
+    - "fy24_volume"
+    - "avg_cp_at_country"
+    - "avg_cp_at_cash_bin"
+    - "avg_cp_at_cib_rev_bin"
+    - "avg_cp_at_seg"
+    - "avg_cp_at_tier"
+    - "avg_cp_at_wa_volume"
+
+# 产品映射配置
+product_mapping:
+  Payments:
+    ACH:
+      - "CAPYMTSCB1"
+      - "CAPYMTSCB2"
+      - "CAPYMTSCB3"
+      - "CAPYMTSCB4"
+    BT:
+      - "CAPYMTBT1"
+      - "CAPYMTBT2"
+  Clearing:
+    Clearing:
+      - "CLR001"
+      - "CLR002"
+  Collections:
+    CO:
+      - "COL001"
+    OTT:
+      - "COL002"
+  Liquidity:
+    CASH:
+      - "LIQ001"
+      - "LIQ002"
+
+# 合规检查配置
+compliance:
+  max_price_increase: 0.5  # 最大涨价50%
+  max_price_decrease: 0.3  # 最大降价30%
+  tier_constraints:
+    Platinum:
+      max_increase: 0.4
+      min_price_multiplier: 1.1
+    Gold:
+      max_increase: 0.3
+      min_price_multiplier: 1.0
+    Silver:
+      max_increase: 0.2
+      min_price_multiplier: 0.9
+    Portfolio:
+      max_increase: 0.25
+      min_price_multiplier: 1.0
+
+# API配置
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+  cors_origins: ["*"]
